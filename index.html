@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ZAAD</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .box{
+            width:350px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+            text-align:center;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin:5px 0;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        input{
+            width:95%;
+            padding:10px;
+            margin:5px 0;
+        }
+
+        #sendMoney,
+        #statement{
+            display:none;
+        }
+
+        li{
+            list-style:none;
+            border:1px solid #ddd;
+            padding:8px;
+            margin:5px 0;
+            text-align:left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h2>ZAAD</h2>
+
+    <button onclick="openSendMoney()">1. Send Money</button>
+    <button onclick="showBalance()">2. Balance</button>
+    <button onclick="showStatement()">3. Mini Statement</button>
+    <button>4. Pay Bill</button>
+    <button>5. My Account</button>
+
+    <div id="sendMoney">
+        <h3>Send Money</h3>
+
+        <input
+            type="text"
+            id="number"
+            placeholder="Phone Number"
+        >
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Amount"
+        >
+
+        <button onclick="sendMoney()">
+            Send
+        </button>
+    </div>
+
+    <div id="statement">
+        <h3>Transactions</h3>
+        <ul id="transactions"></ul>
+    </div>
+
+</div>
+
+<script>
+
+let balance = 1000;
+
+function openSendMoney(){
+    document.getElementById("sendMoney").style.display = "block";
+}
+
+function showBalance(){
+    alert("Your Balance is $" + balance);
+}
+
+function showStatement(){
+    document.getElementById("statement").style.display = "block";
+}
+
+function sendMoney(){
+
+    let number =
+        document.getElementById("number").value;
+
+    let amount =
+        Number(document.getElementById("amount").value);
+
+    if(number === "" || amount <= 0){
+        alert("Enter valid data");
+        return;
+    }
+
+    if(amount > balance){
+        alert("Insufficient Balance");
+        return;
+    }
+
+    balance -= amount;
+
+    let li = document.createElement("li");
+
+    li.innerText =
+        "Sent $" + amount +
+        " to " + number;
+
+    document
+        .getElementById("transactions")
+        .appendChild(li);
+
+    alert("Money Sent Successfully");
+
+    document.getElementById("number").value = "";
+    document.getElementById("amount").value = "";
+}
+
+</script>
+
+</body>
+</html>
